@@ -1,26 +1,99 @@
 {
   "name": "hyper-onboard",
   "version": "0.1.0",
-  "private": true,
+  "description": "One-click onboarding from any chain to Hyperliquid trading via LI.FI. Reusable React components and hooks for bridging to HyperEVM.",
+  "author": "HyperOnboard Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/hyper-onboard"
+  },
+  "homepage": "https://hyper-onboard.vercel.app",
+  "bugs": {
+    "url": "https://github.com/your-username/hyper-onboard/issues"
+  },
+  "keywords": [
+    "hyperliquid",
+    "hyperevm",
+    "lifi",
+    "bridge",
+    "cross-chain",
+    "defi",
+    "wagmi",
+    "viem",
+    "react",
+    "web3",
+    "ethereum",
+    "arbitrum",
+    "cryptocurrency",
+    "trading"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./hooks": {
+      "import": "./dist/hooks/index.mjs",
+      "require": "./dist/hooks/index.js",
+      "types": "./dist/hooks/index.d.ts"
+    },
+    "./components": {
+      "import": "./dist/components/index.mjs",
+      "require": "./dist/components/index.js",
+      "types": "./dist/components/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:lib": "tsup",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build:lib"
+  },
+  "peerDependencies": {
+    "@lifi/sdk": "^3.0.0",
+    "@rainbow-me/rainbowkit": "^2.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "viem": "^2.0.0",
+    "wagmi": "^2.0.0"
   },
   "dependencies": {
-    "next": "16.1.2",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
+    "@lifi/sdk": "^3.15.1",
+    "@rainbow-me/rainbowkit": "^2.2.10",
     "@tailwindcss/postcss": "^4",
+    "@tanstack/react-query": "^5.90.17",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.2",
+    "next": "16.1.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsup": "^8.5.1",
+    "typescript": "^5",
+    "viem": "^2.44.2",
+    "wagmi": "^2.19.5"
   }
 }
